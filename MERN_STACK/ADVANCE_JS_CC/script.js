@@ -45,9 +45,24 @@ function makeCoffee() {
         setTimeout(function() {
             console.log("Making Coffee");
             console.log("Coffee is ready");
-            resolve("Coffee");
+            //resolve("Coffee");
+            reject("Canceled");
         }, 2000);
     })
+}
+
+//Async & Await
+async function newserveOrder() {
+try{
+   await makedosa();
+   await makegravy();
+   await makeCoffee();
+    console.log("Order is ready to served");
+    
+}
+catch(err){
+    console.log("Order" + err);
+}
 }
 
 //Promise chaining
@@ -70,4 +85,5 @@ makedosa()
 
 }
 
-serveOrder();
+//serveOrder();
+newserveOrder();
