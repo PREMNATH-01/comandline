@@ -37,6 +37,8 @@ function clearInputFields() {
     document.getElementById("description").value = "";
     document.getElementById("category").value = "";
     document.getElementById("target-date").value = "";
+
+    document.getElementById("add-button").innerText = "Add Item";
 }
 
 
@@ -119,6 +121,8 @@ function editItem(index) {
     document.getElementById("target-date").value = item.targetDate;
 
     editIndex = index;
+
+    document.getElementById("add-button").innerText = "Update Item";
 
 }
 
