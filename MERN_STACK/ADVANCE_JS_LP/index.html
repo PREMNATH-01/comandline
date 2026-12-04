@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucket List Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-indigo-500 to-blue-400 font-sans antialiased leading-normal tracking-normal">
+    <div class="max-w-3xl mx-auto p-6 bg-white rounded-lg shadow-lg mt-8">
+     <h1 class="text-3xl font-bold text-center text-gradient bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-pink-500 mt-10">Bucket List Tracker</h1>
+
+     <!-- add new item selection -->
+     <section class="mb-8">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Add To Bucket List</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <input class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+            type="text"
+            id="description" 
+            placeholder="What do you want to achieve?"
+            />
+
+            <select id="category" class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <option value="">Select Category</option>
+                <option value="Travel">Travel</option>
+                <option value="Skills">Skills</option>
+                <option value="Health">Health</option>
+                <option value="Others">Others</option>
+            </select>
+            <input 
+            type="date"
+            id="target-date"
+            class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" 
+            required
+            />
+
+        </div>
+        <button onclick="addItem()" class="w-full bg-gradient-to-r from-purple-500
+        to-pink-500 text-white p-2 rounded-lg
+        hover:opacity-80 transition duration-300">Add Item</button>
+
+     </section>
+
+
+     <!-- Progress Section-->
+     <section class="mb-8">
+              <h2 class="text-lg font-semibold text-gray-800 mb-4">Progress</h2>
+              <div class="w-full bg-gray-300 rounded-full h-4 mb-4">
+                 <div id="progress-bar" class="bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full" style="width: 0%;">
+
+                 </div>
+              </div>
+              <p class="text-gray-600">Completed: <span id="Completed-count">0</span>/
+                  <span id="total-count">0</span>
+              </p>
+     </section>
+
+
+     
+<!-- Filter Section -->
+<section class="mb-8">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">
+        Filter By Category
+    </h2>
+
+    <div class="flex gap-4">
+        <label>
+            <input
+            type="radio"
+            name="filter"
+            value="All"
+            class="mr-1"
+            onclick="filterItems('All')"
+            checked
+            />All
+        </label>
+
+        <label>
+            <input
+            type="radio"
+            name="filter"
+            value="Travel"
+            class="mr-1"
+            onclick="filterItems('Travel')"
+            />Travel
+        </label>
+
+        <label>
+            <input
+            type="radio"
+            name="filter"
+            value="Skills"
+            class="mr-1"
+            onclick="filterItems('Skills')"
+            />Skills
+        </label>
+
+        <label>
+            <input
+            type="radio"
+            name="filter"
+            value="Health"
+            class="mr-1"
+            onclick="filterItems('Health')"
+            />Health
+        </label>
+
+        <label>
+            <input
+            type="radio"
+            name="filter"
+            value="Others"
+            class="mr-1"
+            onclick="filterItems('Others')"
+            />Others
+        </label>
+    </div>
+</section>
+
+
+     <!-- Bucket List Display Section -->
+
+     <section class="mb-8">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Your Bucket List</h2>
+        <ul id="bucket-list" class="space-y-4">
+            <!-- Dynamic content appear here-->
+        </ul>
+     </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
